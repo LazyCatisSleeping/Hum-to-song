@@ -1,62 +1,42 @@
-# Hum-to-Song Recognition — Sprint 2
+# Hum-to-Song Recognition
 
 Team 1 — Escape From DDL | CPS 4301 Software Engineering
 
 **Members:** Weiying (Wayne) Chen, Xinyue (Lily) Feng, Caiyue (Cary) Wang, Marlon Cedeno.
 
-Hum-to-Song is a Streamlit app for recording, uploading, and preparing audio. The repository also includes a standalone SQLite song catalog.
-
-- [User Manual](docs/user_manual.md) covers setup, recording, uploading, downloads, and bug reports.
-- [Developer Guidelines](docs/developer_guidelines.md) cover the code, tests, and CI.
-- [GitHub Actions](https://github.com/LazyCatisSleeping/Hum-to-song/actions) shows the test run history.
-
-## User stories covered
-
-| Story | Feature | Demonstration |
-| --- | --- | --- |
-| US-01 | Record Humming | Use the browser microphone, grant permission, and record a WAV clip |
-| US-02 | Upload Audio | Upload a WAV, FLAC, or OGG file |
-| US-03 | Submit Audio for Recognition | Press Submit to pass the selected audio into the processing workflow |
-| US-04 | Prepare Audio | Decode, downmix to mono, cap at 30 seconds, resample to 22,050 Hz, and produce PCM-16 WAV |
-
-US-05 (noise reduction), US-06 (pitch extraction), US-07 (melodic pattern), US-08–US-10 (song retrieval/matching/ranking), and US-11 (recognition results) are **not implemented**.
+Record a hum or upload a clip to compare it with a local song catalog. The app prepares the audio, reduces background noise, extracts pitch, and displays candidate songs ordered by melody similarity.
 
 ## Run locally
 
-Python 3.12 is used in CI and is recommended for a new setup.
+Use Python 3.12 for the same version as GitHub Actions. Run these commands from the project directory.
 
 ```bash
 python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# macOS/Linux:
-# source .venv/bin/activate
+# PowerShell: .\.venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open the local URL shown in the terminal (normally http://localhost:8501). Microphone permission is required for recording. Use the upload option if browser recording is unavailable.
+Open the local URL from Streamlit, typically `http://localhost:8501`. Choose **Try a Demo Melody** and click **Analyze Melody** to try the full workflow. Four original example melodies are included and available on first use. Allow microphone access in your browser to record your own clip.
 
-## Test
+## What to try
+
+| Stories | Steps |
+| --- | --- |
+| US-01–US-04 | Record a clip or upload WAV, FLAC, or OGG. Submit it, play the prepared WAV, and check its duration. Change the clip or submit an invalid WAV and check that the earlier result clears. |
+| US-05 | Play the prepared and denoised versions of the same noisy hum. Listen for the melody in both versions. |
+| US-06 | Check the pitch chart and CSV. The CSV time-aligns frequency in Hz and marks unvoiced frames. |
+| US-07–US-11 | Analyze an example melody. Check that its song appears first, or import a catalog and compare a known melody with those references. |
+| US-12 | Switch between English and 中文 during the workflow. Check labels, status messages, validation errors, and result headings. |
+
+The app accepts recordings and uploads up to 15 MiB and processes the first 30 seconds. Matching uses the reference melodies in the local catalog. Aim for at least four clear notes. The similarity score reflects how closely the detected melody aligns with a catalog entry.
+
+## Tests and catalog
 
 ```bash
 python -m pytest -q
+python -m src.catalog path/to/catalog.json
 ```
 
-## Manual acceptance checks
-
-1. Open the app and record a short hum. Submit it; a prepared playable/downloadable WAV appears (US-01, US-03, US-04).
-2. Upload a valid WAV/FLAC/OGG, submit it, and verify conversion metadata (US-02, US-03, US-04).
-3. Upload an empty, invalid, or silent file; verify a clear error.
-4. Upload a 31-second sample; verify output is at most 30 seconds.
-5. Verify output is mono, 22,050 Hz, 16-bit PCM WAV.
-
-## Limitations
-
-- Accepts WAV, FLAC, and OGG uploads up to 15 MiB. Audio preparation uses the first 30 seconds.
-- The [SQLite song catalog](docs/database_design.md) stores song metadata separately from the Streamlit audio workflow.
-- The current audio workflow ends with a prepared WAV. Song recognition is planned for a later sprint.
-
-## Credits and contributions
-
-All four members are listed as project team members. GitHub commit authorship is recorded per actual author and is **not automatically shared**. Each member should make their own commits or use a truthful `Co-authored-by` trailer for genuine jointly authored changes.
+See the [user manual](docs/user_manual.md) for browser checks, the [developer guidelines](docs/developer_guidelines.md) for test coverage and project structure, and the [database guide](docs/database_design.md) for the catalog format. [GitHub Actions](https://github.com/LazyCatisSleeping/Hum-to-song/actions) shows current CI results. Track formal acceptance and the client song library separately from the demo results.
