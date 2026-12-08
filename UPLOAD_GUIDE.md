@@ -1,23 +1,25 @@
-# Team Upload Guide
+# Team Work Split
 
-This checklist describes the original repository setup. For current setup and testing instructions, see the [Developer Guidelines](docs/developer_guidelines.md).
+Team 1 divides the Sprint 3 review and Sprint 4 closeout among three members. Review this split locally before publishing any changes. The assignments identify who reviews and follows up on each area. Record actual contributions in the team report.
 
-This repository starts with empty directories. Each teammate should commit only the files they actually create, revise, or test.
+## Xinyue (Lily) Feng — Audio input and bilingual interface
 
-## Planned responsibilities
+- Owns US-01, US-02, US-03, US-11, and US-12.
+- Reviews `app.py`, `src/audio_input.py`, `src/translations.py`, `src/language_packs.py`, `locales/`, `assets/`, `static/`, and `.streamlit/config.toml`. Also reviews the UI and language tests, the user manual, and the Sprint 3 feedback record.
+- In Sprint 4, check microphone permissions, recording, uploads, and result display in the browser. Verify that changing input clears the old result and that English, Chinese, Spanish, and imported French cover success and error cases.
 
-- Wayne: `README.md`, `docs/requirements.md`
-- Lily: `src/audio_input.py`, `src/translations.py`
-- Cary: `app.py`, `src/audio_processing.py`, `tests/test_audio_processing.py`, plus integration
-- Marlon: `src/database.py`, `docs/database_design.md`, `tests/test_database.py` (planned foundation; not completed song matching)
+## Caiyue (Cary) Wang — Audio processing and integration
 
-## Workflow
+- Owns US-04, US-05, US-06, and US-07.
+- Reviews `src/audio_processing.py`, `src/melody.py`, `src/analysis_pipeline.py`, `tests/test_audio_processing.py`, `requirements.txt`, and `.github/workflows/tests.yml`.
+- In Sprint 4, compare prepared and denoised recordings, confirm that pitch and pauses are captured correctly, and run the full test suite. Record reproducible audio checks for acceptance.
 
-1. Create the GitHub repository and upload this starter as the first commit.
-2. Invite the other contributors.
-3. Each teammate clones the repository and creates a feature branch.
-4. Add or revise the assigned files, test them, commit under their own verified Git identity, and push.
-5. Open a pull request and merge reviewed changes into `main`.
-6. After all required files and `requirements.txt` are present, create a virtual environment, install dependencies, and run `python -m streamlit run app.py`.
+## Marlon Cedeno — Song catalog and matching
 
-This starter cannot run until application code is added. The placeholders (.gitkeep) can be removed once their directories contain tracked files. Do not add prewritten code under someone's name as proof that they authored it.
+- Owns US-08, US-09, and US-10.
+- Reviews `src/database.py`, `src/catalog.py`, `src/recognition.py`, `data/demo_catalog.json`, `tests/test_database.py`, and `docs/database_design.md`.
+- In Sprint 4, confirm and import the client’s reference melodies. Check the ranking on known hums, excerpts in different keys, and songs outside the catalog.
+
+## Shared review
+
+Cary reviews the signal-processing cases in `tests/test_recognition.py`. Marlon reviews its catalog and ranking cases. Lily verifies the same results in the app. Review the acceptance checklist together and use [Developer Guidelines](docs/developer_guidelines.md) for local setup and tests.

@@ -1,5 +1,6 @@
-streamlit>=1.40,<2
+streamlit>=1.67,<2
 numpy>=1.24,<3
+scipy>=1.10,<2
 soundfile>=0.12.1,<1
 librosa>=0.10.2,<2
 pytest>=8,<10
