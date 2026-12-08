@@ -1,0 +1,6 @@
+[
+  {"id": "demo:morning", "title": "Morning Steps", "artist": "Hum-to-Song", "notes": [60, 64, 67, 69, 67, 64, 62, 60, 64]},
+  {"id": "demo:orbit", "title": "Paper Orbit", "artist": "Hum-to-Song", "notes": [67, 64, 65, 69, 71, 69, 65, 64]},
+  {"id": "demo:river", "title": "Quiet River", "artist": "Hum-to-Song", "notes": [62, 69, 65, 67, 62, 60, 65, 62]},
+  {"id": "demo:lantern", "title": "Blue Lantern", "artist": "Hum-to-Song", "notes": [64, 63, 60, 62, 66, 65, 61, 59]}
+]
