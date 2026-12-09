@@ -1,0 +1,11 @@
+[server]
+enableStaticServing = true
+
+[theme]
+base = "dark"
+primaryColor = "#73E4CA"
+backgroundColor = "#0B1320"
+secondaryBackgroundColor = "#182538"
+textColor = "#F1F5FA"
+linkColor = "#9AF0E0"
+showWidgetBorder = true

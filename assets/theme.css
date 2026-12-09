@@ -1,0 +1,170 @@
+:root {
+  --panel-border: rgba(156, 192, 213, 0.27);
+  --panel-background: rgba(12, 24, 38, 0.79);
+  --muted: #c6d5e5;
+}
+
+[data-testid="stAppViewContainer"] {
+  isolation: isolate;
+  background: #0b1320;
+}
+
+[data-testid="stAppViewContainer"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(180deg, rgba(7, 13, 26, 0.44), rgba(8, 17, 30, 0.24) 52%, rgba(7, 13, 26, 0.81)),
+    linear-gradient(105deg, rgba(6, 19, 36, 0.54), rgba(7, 19, 34, 0.22) 80%),
+    url("app/static/blu-escape-cover.webp");
+  background-position: center, center, 50% 15%;
+  background-size: cover, cover, max(112vw, 150vh) auto;
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 72rem;
+  padding-top: 3.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.st-key-audio_workspace,
+.st-key-analysis_result {
+  border: 1px solid var(--panel-border);
+  border-radius: 1.4rem;
+}
+
+.st-key-language_toolbar {
+  width: min(100%, 24rem);
+  align-self: flex-end;
+}
+
+.st-key-recognition_hero {
+  background: linear-gradient(100deg, rgba(5, 15, 28, 0.62), rgba(13, 34, 48, 0.27) 66%, transparent);
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 4vw, 2.6rem) clamp(1rem, 4vw, 2.6rem) 0.6rem;
+}
+
+.st-key-recognition_hero h1 {
+  font-size: clamp(2rem, 5.5vw, 3.8rem);
+  letter-spacing: -0.038em;
+  line-height: 1.08;
+  color: #f7fbff;
+  padding-top: 0;
+}
+
+.st-key-recognition_hero [data-testid="stCaptionContainer"] p {
+  color: #dce8f3;
+  font-size: clamp(0.98rem, 2vw, 1.13rem);
+  max-width: 45ch;
+}
+
+.hero-waveform {
+  width: min(100%, 29rem);
+  height: clamp(2.25rem, 5.5vw, 4rem);
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, 0.53vw, 7px);
+  background: linear-gradient(90deg, transparent, rgba(154, 240, 224, 0.28) 26%, rgba(154, 240, 224, 0.28) 74%, transparent) center / 100% 1px no-repeat;
+}
+
+.hero-waveform span {
+  width: clamp(2px, 0.38vw, 5px);
+  height: var(--amplitude);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #bbf4ec, #64d8c9);
+  opacity: 0.83;
+}
+
+.hero-waveform span:nth-child(4n + 2) {
+  background: linear-gradient(180deg, #ffe0bc, #e4ae8a);
+}
+
+.artwork-credit {
+  color: #d0dfed;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.artwork-credit a {
+  color: #d0dfed;
+  text-underline-offset: 0.17em;
+}
+
+.st-key-audio_workspace,
+.st-key-analysis_result {
+  background-color: var(--panel-background);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0.85rem 2.8rem rgba(2, 8, 17, 0.26);
+  padding: clamp(1rem, 3vw, 1.8rem);
+}
+
+.st-key-audio_workspace [data-testid="stRadio"] [role="radiogroup"] {
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.st-key-audio_workspace [data-testid="stRadio"] [role="radiogroup"] > label {
+  border: 1px solid rgba(154, 195, 224, 0.24);
+  border-radius: 0.7rem;
+  background: #142238;
+  margin: 0;
+  padding: 0.55rem 0.78rem;
+}
+
+.st-key-audio_workspace [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) {
+  border-color: #73e4ca;
+  background: #173a3f;
+}
+
+.st-key-audio_workspace [data-testid="stRadio"] [role="radiogroup"] > label:focus-within {
+  outline: 2px solid #c3f9ec;
+  outline-offset: 2px;
+}
+
+.st-key-audio_workspace button[data-testid="stBaseButton-primary"] {
+  background: #75ead1;
+  color: #082823;
+  font-weight: 700;
+}
+
+.st-key-audio_workspace button[data-testid="stBaseButton-primary"]:hover {
+  background: #9af0e0;
+  color: #082823;
+}
+
+.st-key-audio_workspace button[data-testid="stBaseButton-primary"]:disabled {
+  background: #25364a;
+  color: #bac7d8;
+}
+
+.st-key-audio_workspace [data-testid="stCaptionContainer"] p,
+.st-key-analysis_result [data-testid="stCaptionContainer"] p {
+  color: var(--muted);
+}
+
+.st-key-analysis_result h3 {
+  color: #eef7ff;
+}
+
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] {
+    padding: 2.7rem 0.85rem 1.7rem;
+  }
+
+  [data-testid="stAppViewContainer"]::before {
+    background-position: center, center, 52% 10%;
+  }
+
+  .hero-waveform {
+    margin-top: 0.35rem;
+  }
+}

@@ -1,65 +1,28 @@
 # Hum-to-Song User Manual
 
-Hum-to-Song lets you record a hum or upload audio in your browser. You can listen to the clip and save a prepared WAV file. The current sprint ends with that WAV file. Song matching and song titles are planned for a later sprint.
+## Open the app
 
-## Install and open the app
+Follow the [README](../README.md) to install the dependencies and start Streamlit. Open the local URL it prints. Select **English**, **中文**, or **Español** from the language menu.
 
-1. Install [Python 3.12](https://www.python.org/downloads/). You also need a web browser and an internet connection to install the packages. Use a microphone if you want to record.
-2. In the [project repository](https://github.com/LazyCatisSleeping/Hum-to-song), select **Code → Download ZIP** and extract the folder. If you use Git, run `git clone https://github.com/LazyCatisSleeping/Hum-to-song.git`.
-3. If you are reviewing a pull request, choose its branch before downloading, or switch to that branch after cloning. Open the folder in VS Code and open a terminal where you can see `app.py` and `requirements.txt`.
-4. Run the commands for your computer.
+## Add a language
 
-**Windows PowerShell**
+1. Open **More languages**. Click **Download JSON · Français** for a ready-to-use French pack. Click **Download JSON · Language template** to translate the interface into another language.
+2. If you use the template, change `name` to the language name and translate the `messages` values. Keep each key and the two formatting fields `{rate:,}` and `{duration:.2f}`. Save the file as UTF-8 JSON.
+3. Select the downloaded or edited JSON under **Upload a language pack**. Click **Use this language** to add and select it. The pack is available in the current session. Keep the file to import it in a later session.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
+## Choose a melody
 
-**macOS or Linux**
+1. Select **Record Humming**, allow microphone access if prompted, and record at least four clear notes. Alternatively, select **Upload Audio** and choose a WAV, FLAC, or OGG file up to 15 MiB.
+2. Play the preview to check that the melody is audible. Select **Analyze Melody**. The app processes up to the first 30 seconds.
+3. Play **Prepared Audio** and **After Noise Reduction** to compare them. Both WAV downloads are mono, 22,050 Hz, 16-bit PCM. The pitch chart shows pitch in Hz over time. Download the pitch CSV to inspect each time point and its voiced flag.
+4. Read the song matches in the order shown. A short, noisy, or unfamiliar hum can produce no close match. Try a longer excerpt with clear notes, or check that the song is in your local catalog.
 
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m streamlit run app.py
-```
+**Try a Demo Melody** provides four example clips. Select one, analyze it, and verify that its title appears first in **Song Matches**. Use the [database guide](database_design.md) to import your own reference melodies.
 
-5. Open the **Local URL** shown in the terminal, usually `http://localhost:8501`. Leave the terminal open while you use the app. Press Ctrl+C in the terminal when you finish.
+## Verify in the browser
 
-Use **Language / 语言** to choose English or 中文.
-
-## Record or upload a clip
-
-**Record Humming**
-
-1. Choose **Record Humming**. Allow microphone access if your browser asks.
-2. Start the recording, hum a short melody, and stop the recording. Play the preview to check that you can hear it.
-3. Click **Submit Audio for Processing**. Wait for the success message.
-
-**Upload Audio**
-
-1. Choose **Upload Audio** and select a WAV, FLAC, or OGG file up to 15 MiB.
-2. Play the preview if you want to check the clip. Click **Submit Audio for Processing** and wait for the success message.
-
-The app uses the first 30 seconds of a recording or upload.
-
-## Play and save the result
-
-After a successful submission, find **Prepared Audio** below the submit button. The app shows the sample rate and duration. Play the prepared clip or click **Download Prepared WAV** to save `prepared_humming.wav`. The file is mono WAV at 22,050 Hz with 16-bit PCM audio.
-
-Look for the success message each time you submit a different clip. If a submission fails, the page can still show an earlier result.
-
-## Common problems
-
-| What you see | What to try |
-| --- | --- |
-| The page does not open | Check that Streamlit is running and open the Local URL shown in the terminal. |
-| The recorder cannot start | Check the browser's microphone permission and input device, or upload an audio file. |
-| Submit is disabled | Make a recording or choose a file first. |
-| The file is rejected | Use a WAV, FLAC, or OGG file under the size limit. Try a file that plays on your computer if the app cannot decode it. |
-| The app says the audio is silent | Record again and check the preview before you submit. |
-
-## Report a bug
-
-Open **Issues → New issue** in the project repository. Give the report a short title. Include your operating system and browser, the steps you took, what you expected, and what happened. Copy the error message if you saw one. For audio issues, include the format, file size, and duration if you know them. If a clip helps, attach a short sample that you can share. [Project issues](https://github.com/LazyCatisSleeping/Hum-to-song/issues)
+- Allow real microphone access, record and play back a hum, then analyze and download the result. Repeat with a WAV, FLAC, and OGG upload.
+- Process one valid clip. Change the file, change the input mode, or submit a damaged WAV. Verify that the prior output cannot be played or downloaded after the input changes, and that an invalid clip displays an error.
+- Analyze a noisy hum. Compare the prepared and denoised versions and verify that the melody is still audible. Try a hum with a pause and check that the pitch CSV marks the pause as unvoiced.
+- Repeat a successful submission and a validation error in the three built-in languages. Switch languages while viewing a result and check that the headings change and the result stays associated with the same input. Download and import the optional French pack. The browser controls microphone permission prompts.
+- Try a melody from the intended client catalog and one outside it. Record the expected title and the displayed results for acceptance review.
