@@ -1,32 +1,25 @@
-# Database Design — Hum-to-Song
+# Song Catalog
 
-## Purpose
+The app stores catalog metadata and reference melodies in `songs.db` in the working directory. The `songs` table keeps the Sprint 2 schema for song ID, title, artist, source, and creation time. The `song_melodies` table links a song ID to a unique catalog key and an ordered list of MIDI notes. Historical catalog entries remain available through the metadata helpers. Matching searches entries with reference melodies.
 
-This SQLite module stores basic information about songs. It does **not** recognize humming or match melodies. It is separate from the existing Streamlit audio preparation flow.
+## Import reference melodies
 
-## Songs table
+Create a UTF-8 JSON file containing one object per reference melody. Include a stable `id`, a `title`, and an `artist`. The `notes` field accepts 4–256 ordered MIDI notes, each an integer between 0 and 127. The `source` field is optional.
 
-| Column | SQLite type | Meaning |
-| --- | --- | --- |
-| `song_id` | INTEGER PRIMARY KEY AUTOINCREMENT | Unique song identifier |
-| `title` | TEXT NOT NULL | Song title |
-| `artist` | TEXT NOT NULL | Song artist |
-| `source` | TEXT | Optional source of catalog entry |
-| `created_at` | TEXT NOT NULL | Creation timestamp (SQLite `CURRENT_TIMESTAMP`) |
+```json
+[
+  {
+    "id": "team-melody-01",
+    "title": "Practice Melody",
+    "artist": "Team 1",
+    "source": "Team transcription",
+    "notes": [60, 63, 67, 65, 62, 60]
+  }
+]
+```
 
-## Python functions
+You can supply an `audio` filename in place of `notes`. Provide a WAV, FLAC, or OGG of a single clear melody, such as a recording of someone humming or playing the tune. Paths are relative to the JSON file unless absolute. The importer transcribes the first 30 seconds. Check the melody against a known hum after import.
 
-- `create_database(db_path)`: Creates the table if needed.
-- `add_song(title, artist, source, db_path)`: Adds a song and returns its ID.
-- `get_song(song_id, db_path)`: Finds a song by ID, or returns `None`.
-- `list_songs(db_path)`: Returns all stored songs.
+From the same working directory used to start Streamlit, run `python -m src.catalog path/to/catalog.json`. If needed, pass `--database path/to/songs.db` to choose a database file. Importing an existing reference ID updates that entry. The app loads the included original demo references by their `demo:` IDs when it first needs a catalog. Use distinct IDs for your own references.
 
-The default database filename is `songs.db` relative to the working directory. SQL query parameters (`?`) are used for user-provided values.
-
-## Tests
-
-From the project root, run `python -m pytest tests/test_database.py -v`. Tests use temporary database files through pytest's `tmp_path` fixture and do not modify the default database.
-
-## Current integration status
-
-This module is standalone and is not called from `app.py`. No melody features, matching algorithm, or song-recognition results are implemented here.
+Matching compares the intervals between adjacent notes, so someone humming the same melody in another key can still find it. Alignment can start partway through a reference. The app shows up to five candidates with a similarity of at least 70%. Review this cutoff against a set of known hums from the intended song catalog.
