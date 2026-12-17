@@ -1,4 +1,4 @@
-"""Sprint 2 audio preparation pipeline."""
+"""Prepare a short recording or upload for pitch analysis."""
 from dataclasses import dataclass
 from io import BytesIO
 import numpy as np

@@ -3,7 +3,7 @@ name: Tests
 on:
   pull_request:
   push:
-    branches: [main, 'peer-review/**', 'sprint-3/**']
+    branches: [main, 'peer-review/**', 'sprint-3/**', 'sprint-4/**']
 
 permissions:
   contents: read

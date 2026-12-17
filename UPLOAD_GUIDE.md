@@ -1,25 +1,21 @@
-# Team Work Split
+# Sprint 4 review by team member
 
-Team 1 divides the Sprint 3 review and Sprint 4 closeout among three members. Review this split locally before publishing any changes. The assignments identify who reviews and follows up on each area. Record actual contributions in the team report.
+Team 1 · Escape From DDL
 
-## Xinyue (Lily) Feng — Audio input and bilingual interface
+Use the complete archive to run the program. The three member ZIPs divide the same project by file ownership. Each archive contains only part of the app. To reconstruct it, extract all three into the same empty folder. Check that app.py, requirements.txt, src, tests and data are at the same level. Keep .streamlit and .github.
 
-- Owns US-01, US-02, US-03, US-11, and US-12.
-- Reviews `app.py`, `src/audio_input.py`, `src/translations.py`, `src/language_packs.py`, `locales/`, `assets/`, `static/`, and `.streamlit/config.toml`. Also reviews the UI and language tests, the user manual, and the Sprint 3 feedback record.
-- In Sprint 4, check microphone permissions, recording, uploads, and result display in the browser. Verify that changing input clears the old result and that English, Chinese, Spanish, and imported French cover success and error cases.
+## Xinyue (Lily) Feng
 
-## Caiyue (Cary) Wang — Audio processing and integration
+Check input controls, translated text, layout and the closest result. After analyzing a demo, hide the chart, change languages and try both a valid and a broken JSON file. Check that audio and matches stay available.
 
-- Owns US-04, US-05, US-06, and US-07.
-- Reviews `src/audio_processing.py`, `src/melody.py`, `src/analysis_pipeline.py`, `tests/test_audio_processing.py`, `requirements.txt`, and `.github/workflows/tests.yml`.
-- In Sprint 4, compare prepared and denoised recordings, confirm that pitch and pauses are captured correctly, and run the full test suite. Record reproducible audio checks for acceptance.
+## Kaiyue (Cary) Wang
 
-## Marlon Cedeno — Song catalog and matching
+Check the audio pipeline and integration. Compare the two WAV downloads and the pitch CSV. Run the full test suite with Python 3.12. Verify that WAV, OGG and FLAC uploads all identify the same melody.
 
-- Owns US-08, US-09, and US-10.
-- Reviews `src/database.py`, `src/catalog.py`, `src/recognition.py`, `data/demo_catalog.json`, `tests/test_database.py`, and `docs/database_design.md`.
-- In Sprint 4, confirm and import the client’s reference melodies. Check the ranking on known hums, excerpts in different keys, and songs outside the catalog.
+## Marlon Cedeno
 
-## Shared review
+Check the SQLite catalog, imports and ranking. Compare the four examples and a melody outside the catalog. Check that a database error leaves audio and pitch available.
 
-Cary reviews the signal-processing cases in `tests/test_recognition.py`. Marlon reviews its catalog and ranking cases. Lily verifies the same results in the app. Review the acceptance checklist together and use [Developer Guidelines](docs/developer_guidelines.md) for local setup and tests.
+## Local review
+
+Follow README.md after assembling the folders. The split assigns review areas. Each person's final contribution should be confirmed by the team. The packages contain no repository history or credentials. No upload or merge is required to run the app.
